@@ -1,9 +1,9 @@
-/* {{REPO}} 오프라인 저장소 · 버전이 바뀌면 새로 받아요 */
-const VER='{{VDATE}}.00';
-const APP='{{SLUG}}-app-'+VER;
+/* template 오프라인 저장소 · 버전이 바뀌면 새로 받아요 */
+const VER='261129.00';
+const APP='template-app-'+VER;
 const FILES=['./','./index.html','./manifest.webmanifest','./icon-192.png','./icon-512.png','./icon-maskable-512.png','./icon-180.png'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(APP).then(c=>c.addAll(FILES)).then(()=>self.skipWaiting()))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('{{SLUG}}-app-')&&k!==APP).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k.startsWith('template-app-')&&k!==APP).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener('fetch',e=>{
   const r=e.request;if(r.method!=='GET')return;
   const u=new URL(r.url);

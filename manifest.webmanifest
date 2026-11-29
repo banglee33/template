@@ -1,6 +1,6 @@
 {
-  "name": "{{REPO}}",
-  "short_name": "{{REPO}}",
+  "name": "template",
+  "short_name": "template",
   "description": "만든이 뚜민",
   "id": "./",
   "start_url": "./",

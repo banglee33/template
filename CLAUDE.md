@@ -1,4 +1,4 @@
-# {{REPO}} 개발 메모
+# template 개발 메모
 
 이어서 개발하는 사람(그리고 Claude)이 먼저 읽는 파일이에요.
 
@@ -34,7 +34,7 @@
    - 개발용 부분을 빼고 `index.html`을 만들어요. `summary.md`로 공유용 meta 태그도 넣어요.
    - `sw.js`, `summary.md`, `README.md`, `plan.html`의 버전과 날짜도 같이 바꿔요.
 3. **게임이 바뀌면 기획서(`plan.html`)와 `summary.md`도 같이 고쳐요.**
-4. 바뀐 파일을 깃헙에 올려요. 깃헙 페이지(main, 맨 위 폴더)로 `https://{{DOMAIN}}`에 배포돼요.
+4. 바뀐 파일을 깃헙에 올려요. 깃헙 페이지(main, 맨 위 폴더)로 `https://template.ahza.app`에 배포돼요.
    - `summary.md`, 아이콘, 썸네일, `docs/`가 바뀌면 허브(https://banglee.ahza.app)에 알아서 알려요.
 
 ## 버전 붙이는 법
@@ -57,7 +57,7 @@
 
 - 실명, 학교, 사는 곳, 얼굴 사진은 화면과 파일 어디에도 넣지 않아요.
 - 개인 정보를 모으거나 서버로 보내지 않아요. 이름과 기록은 이 기기의 `localStorage`에만 저장해요.
-- `localStorage` 키와 캐시 이름은 `{{SLUG}}-`로 시작해요. (다른 작품과 섞이지 않게)
+- `localStorage` 키와 캐시 이름은 `template-`로 시작해요. (다른 작품과 섞이지 않게)
 - 광고, 결제, 추적 코드는 넣지 않아요.
 
 ## 기술 기본
@@ -79,5 +79,5 @@
 | `icon-*.png` | 앱 아이콘. 원본은 `tools/icon.svg`, `tools/icon-mask.svg` |
 | `thumbnail.png` | 1200 × 630 썸네일. `tools/make_thumbnail.py`로 화면을 찍을 수도 있어요 |
 | `docs/` | 기획 그림 사진 |
-| `CNAME` | 깃헙 페이지 주소 `{{DOMAIN}}` |
+| `CNAME` | 깃헙 페이지 주소 `template.ahza.app` |
 | `.github/workflows/notify-hub.yml` | 허브에 알리기 |

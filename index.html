@@ -3,11 +3,11 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>{{REPO}}</title>
+<title>template</title>
 <meta name="description" content="아직 만드는 중인 새 작품이에요. 만든이 뚜민">
 <meta name="author" content="뚜민">
 <meta property="og:type" content="website">
-<meta property="og:title" content="{{REPO}}">
+<meta property="og:title" content="template">
 <meta property="og:description" content="아직 만드는 중인 새 작품이에요 · 만든이 뚜민">
 <meta property="og:image" content="thumbnail.png">
 <meta property="og:image:width" content="1200">
@@ -19,7 +19,7 @@
 <link rel="icon" href="icon-192.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-title" content="{{REPO}}">
+<meta name="apple-mobile-web-app-title" content="template">
 <style>
 /* 새 작품의 시작 화면이에요. 게임을 만들면 이 파일 전체를 바꿔요. */
 :root{color-scheme:dark;--bg:#1c2440;--ink:#f3f6ff;--dim:#a9b4d6;--yellow:#ffd23f}
@@ -36,13 +36,13 @@ p{margin:0;color:var(--dim);font-size:18px;line-height:1.6}
 <main>
   <div>
     <span class="badge">만드는 중</span>
-    <h1>{{REPO}}</h1>
+    <h1>template</h1>
     <p>뚜민이 새 작품을 만들고 있어요.<br>조금만 기다려 주세요!</p>
     <p class="ver">만든이 뚜민 · 버전 <span id="ver"></span></p>
   </div>
 </main>
 <script>
-const VERSION='{{VDATE}}.00';
+const VERSION='261129.00';
 document.getElementById('ver').textContent=VERSION;
 // 앱으로 설치하고 인터넷 없이도 열리게 해요 (https 주소나 내 컴퓨터에서만)
 if('serviceWorker' in navigator&&/^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)&&!/\/dev\//.test(location.pathname))

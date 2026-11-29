@@ -1,14 +1,14 @@
 ---
-title: {{REPO}}
-version: "{{VDATE}}.00"
+title: template
+version: "261129.00"
 author: 뚜민
-created: {{TODAY}}
-updated: {{TODAY}}
+created: 2026-11-29
+updated: 2026-11-29
 description: 아직 만드는 중인 새 작품이에요
 type: 게임
 status: 만드는 중
-url: https://{{DOMAIN}}
-repo: https://github.com/{{OWNER}}/{{REPO}}
+url: https://template.ahza.app
+repo: https://github.com/banglee33/template
 thumbnail: thumbnail.png
 icon: icon-512.png
 play: index.html
@@ -21,7 +21,7 @@ language: ko
 tags: []
 ---
 
-# {{REPO}}
+# template
 
 어떤 작품인지 두세 문장으로 소개해요.
 
