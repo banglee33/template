@@ -1,0 +1,34 @@
+name: 허브에 알리기
+
+# 작품 정보(summary.md, 아이콘, 썸네일, 기획 그림)를 올리면
+# 허브(banglee.ahza.app)가 1~2분 안에 새로 만들어져요.
+# HUB_TOKEN 이 없으면 건너뛰어요. 그래도 허브는 1시간 안에 알아서 바뀌어요.
+on:
+  push:
+    branches: [main]
+    paths:
+      - summary.md
+      - thumbnail.png
+      - icon-512.png
+      - "docs/**"
+  workflow_dispatch:
+
+jobs:
+  notify:
+    if: github.repository != 'banglee33/ttumin-template'
+    runs-on: ubuntu-latest
+    steps:
+      - name: 허브에 신호 보내기
+        env:
+          GH_TOKEN: ${{ secrets.HUB_TOKEN }}
+          HUB_REPO: banglee33/hub
+        run: |
+          if [ -z "$GH_TOKEN" ]; then
+            echo "::notice::HUB_TOKEN이 없어서 건너뛰어요. 허브는 1시간 안에 알아서 바뀌어요."
+            exit 0
+          fi
+          if gh api "repos/$HUB_REPO/dispatches" -f event_type=project-updated; then
+            echo "허브에 알렸어요."
+          else
+            echo "::warning::허브에 알리지 못했어요. HUB_TOKEN이 만료됐는지 확인해 주세요. 허브는 1시간 안에 알아서 바뀌어요."
+          fi

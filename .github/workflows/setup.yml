@@ -1,0 +1,30 @@
+name: 새 작품 준비하기
+
+# 템플릿으로 새 레포를 만들면 처음 한 번 실행돼요.
+# 레포 이름으로 CNAME, summary.md, README.md 등을 채우고 스스로 올려요.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  setup:
+    if: github.repository != 'banglee33/ttumin-template'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: 이름 채우기
+        run: |
+          if [ ! -f .github/setup-todo ]; then
+            echo "이미 준비된 레포예요. 할 일이 없어요."
+            exit 0
+          fi
+          python3 .github/setup.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add -A
+          git commit -m "새 작품 준비: ${GITHUB_REPOSITORY#*/}"
+          git push
