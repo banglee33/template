@@ -35,7 +35,7 @@
    - `sw.js`, `summary.md`, `README.md`, `plan.html`의 버전과 날짜도 같이 바꿔요.
 3. **게임이 바뀌면 기획서(`plan.html`)와 `summary.md`도 같이 고쳐요.**
 4. 바뀐 파일을 깃헙에 올려요. 깃헙 페이지(main, 맨 위 폴더)로 `https://{{DOMAIN}}`에 배포돼요.
-   - `summary.md`, 아이콘, 썸네일, `docs/`가 바뀌면 허브(https://ttumin.ahza.app)에 알아서 알려요.
+   - `summary.md`, 아이콘, 썸네일, `docs/`가 바뀌면 허브(https://banglee.ahza.app)에 알아서 알려요.
 
 ## 버전 붙이는 법
 
