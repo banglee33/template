@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>{{REPO}}</title>
+<meta name="description" content="아직 만드는 중인 새 작품이에요. 만든이 뚜민">
+<meta name="author" content="뚜민">
+<meta property="og:type" content="website">
+<meta property="og:title" content="{{REPO}}">
+<meta property="og:description" content="아직 만드는 중인 새 작품이에요 · 만든이 뚜민">
+<meta property="og:image" content="thumbnail.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#1c2440">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="{{REPO}}">
+<style>
+/* 새 작품의 시작 화면이에요. 게임을 만들면 이 파일 전체를 바꿔요. */
+:root{color-scheme:dark;--bg:#1c2440;--ink:#f3f6ff;--dim:#a9b4d6;--yellow:#ffd23f}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,'Apple SD Gothic Neo','Malgun Gothic',sans-serif;word-break:keep-all}
+main{min-height:100%;display:grid;place-items:center;text-align:center;padding:32px 20px}
+h1{font-size:clamp(34px,8vw,64px);margin:0 0 12px;line-height:1.2}
+p{margin:0;color:var(--dim);font-size:18px;line-height:1.6}
+.badge{display:inline-block;margin-bottom:22px;padding:6px 14px;border-radius:999px;background:var(--yellow);color:#1c2440;font-weight:700}
+.ver{margin-top:28px;font-size:14px}
+</style>
+</head>
+<body>
+<main>
+  <div>
+    <span class="badge">만드는 중</span>
+    <h1>{{REPO}}</h1>
+    <p>뚜민이 새 작품을 만들고 있어요.<br>조금만 기다려 주세요!</p>
+    <p class="ver">만든이 뚜민 · 버전 <span id="ver"></span></p>
+  </div>
+</main>
+<script>
+const VERSION='{{VDATE}}.00';
+document.getElementById('ver').textContent=VERSION;
+// 앱으로 설치하고 인터넷 없이도 열리게 해요 (https 주소나 내 컴퓨터에서만)
+if('serviceWorker' in navigator&&/^https:|^http:\/\/(localhost|127\.0\.0\.1)/.test(location.href)&&!/\/dev\//.test(location.pathname))
+  window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+</script>
+</body>
+</html>
